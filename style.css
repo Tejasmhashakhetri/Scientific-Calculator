@@ -1,0 +1,1109 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================
+   1. DESIGN VARIABLES
+========================================= */
+
+:root {
+    --background: #171717;
+    --panel: #292929;
+    --orange: #ff9800;
+    --white: #ffffff;
+    --muted: #a0a0a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   2. BODY
+========================================= */
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 16px;
+
+    background: radial-gradient(
+        circle at center,
+        #363636,
+        #171717 80%
+    );
+
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+}
+
+
+/* =========================================
+   3. CALCULATOR CONTAINER
+========================================= */
+
+.calculator {
+    width: min(100%, 470px);
+    max-height: calc(100dvh - 32px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    padding: clamp(15px, 3vw, 25px);
+
+    border: 1px solid #505050;
+    border-radius: 28px;
+
+    background: linear-gradient(
+        145deg,
+        #363636,
+        #222222
+    );
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,.55),
+        inset 1px 1px 2px rgba(255,255,255,.08),
+        inset -2px -2px 5px rgba(0,0,0,.4);
+
+    scrollbar-width: thin;
+    scrollbar-color: #555 transparent;
+}
+
+
+/* =========================================
+   4. HEADER
+========================================= */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    color: var(--orange);
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.brand-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.brand-subtitle {
+    margin-top: 2px;
+    color: #aaa;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.mode-button,
+.graph-button {
+    min-height: 43px;
+    padding: 10px 14px;
+
+    border: 1px solid #555;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 0 #111;
+
+    transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.mode-button {
+    min-width: 66px;
+    background: #202020;
+    color: var(--orange);
+}
+
+.graph-button {
+    background: #424242;
+    color: white;
+}
+
+.graph-button.active {
+    background: var(--orange);
+    color: #211b12;
+}
+
+.mode-button:active,
+.graph-button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+
+/* =========================================
+   5. LCD DISPLAY
+========================================= */
+
+.display {
+    min-height: 125px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+
+    padding: 16px 18px;
+    margin-bottom: 21px;
+
+    overflow: hidden;
+
+    border: 5px solid #191919;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #c7cbb4,
+        #adb39b
+    );
+
+    box-shadow:
+        inset 0 5px 12px rgba(0,0,0,.23),
+        0 2px 0 rgba(255,255,255,.08);
+}
+
+.expression {
+    width: 100%;
+    min-height: 24px;
+
+    color: #565b4d;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.result {
+    display: block;
+    width: 100%;
+
+    margin-top: 8px;
+
+    color: #202820;
+
+    font-family: 'DM Mono', monospace;
+    font-size: clamp(38px, 7vw, 50px);
+    font-weight: 600;
+
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   6. SECTION LABELS
+========================================= */
+
+.section-label {
+    margin-bottom: 11px;
+
+    color: #b1b1b1;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+}
+
+.scientific-section {
+    margin-bottom: 20px;
+}
+
+
+/* =========================================
+   7. CALCULATOR GRIDS
+========================================= */
+
+.scientific-grid,
+.keypad {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: clamp(8px, 1.7vw, 12px);
+}
+
+
+/* =========================================
+   8. BUTTON BASE
+========================================= */
+
+.key {
+    width: 100%;
+    min-width: 0;
+
+    height: clamp(46px, 7.5vh, 66px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(255,255,255,.14);
+    border-radius: 12px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(17px, 2.4vw, 25px);
+    font-weight: 800;
+
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+
+    box-shadow:
+        0 5px 0 rgba(0,0,0,.6),
+        0 8px 12px rgba(0,0,0,.2),
+        inset 0 1px 2px rgba(255,255,255,.17);
+
+    transition:
+        transform 90ms ease,
+        box-shadow 90ms ease,
+        filter 90ms ease;
+}
+
+.key:hover {
+    filter: brightness(1.13);
+}
+
+.key:active,
+.key.pressed {
+    transform: translateY(5px);
+
+    box-shadow:
+        0 0 0 rgba(0,0,0,.6),
+        inset 0 3px 6px rgba(0,0,0,.3);
+
+    filter: brightness(.9);
+}
+
+
+/* =========================================
+   9. BUTTON COLOURS
+========================================= */
+
+.number {
+    background: linear-gradient(145deg, #777, #555);
+    color: #fff;
+    font-size: 27px;
+}
+
+.scientific {
+    background: linear-gradient(145deg, #505050, #343434);
+    color: #ffc47e;
+    font-size: 18px;
+}
+
+.utility {
+    background: linear-gradient(145deg, #929292, #696969);
+    color: #fff;
+    font-size: 18px;
+}
+
+.operator {
+    background: linear-gradient(145deg, #ffad22, #ef8800);
+    color: #fff;
+    font-size: 30px;
+}
+
+
+/* =========================================
+   10. ZERO AND EQUALS
+========================================= */
+
+.zero {
+    grid-column: auto;
+    border-radius: 12px;
+}
+
+.equals {
+    grid-column: 1 / -1;
+
+    width: 100%;
+    height: 55px;
+
+    border-radius: 999px;
+
+    background: linear-gradient(145deg, #ffad22, #ef8800);
+    color: #fff;
+
+    font-size: 34px;
+}
+
+
+/* =========================================
+   11. CALCULATOR FOOTER
+========================================= */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+
+    margin-top: 19px;
+
+    color: #999;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   12. GRAPH WORKSPACE
+========================================= */
+
+.graph-panel {
+    width: 100%;
+}
+
+.calculator.graph-active {
+    width: min(100%, 1250px);
+    max-height: calc(100dvh - 24px);
+
+    overflow-y: auto;
+
+    padding: 16px;
+}
+
+.calculator.graph-active .display,
+.calculator.graph-active .scientific-section,
+.calculator.graph-active .main-keypad,
+.calculator.graph-active > .footer {
+    display: none;
+}
+
+
+/* =========================================
+   13. GRAPH TOPBAR
+========================================= */
+
+.graph-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 12px 15px;
+    margin-bottom: 12px;
+
+    border: 1px solid #454545;
+    border-radius: 12px;
+
+    background: #242424;
+}
+
+.graph-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.graph-brand .brand-icon {
+    font-size: 25px;
+}
+
+.graph-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.graph-top-actions button {
+    padding: 10px 13px;
+
+    border: 1px solid #555;
+    border-radius: 8px;
+
+    background: #393939;
+    color: #fff;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.graph-top-actions #addExpression {
+    background: var(--orange);
+    color: #211b12;
+    border-color: var(--orange);
+}
+
+.graph-top-actions button:active {
+    transform: translateY(2px);
+}
+
+
+/* =========================================
+   14. GRAPH MAIN WORKSPACE
+========================================= */
+
+.graph-workspace {
+    display: grid;
+
+    grid-template-columns: 290px minmax(0, 1fr);
+
+    min-height: 430px;
+
+    border: 1px solid #444;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    background: #17191c;
+}
+
+
+/* =========================================
+   15. EXPRESSION PANEL
+========================================= */
+
+.expression-panel {
+    min-width: 0;
+
+    padding: 14px;
+
+    background: #242424;
+
+    border-right: 1px solid #454545;
+}
+
+.expression-panel-heading {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 14px;
+
+    color: #bdbdbd;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.expression-panel-heading span:last-child {
+    color: var(--orange);
+}
+
+.expression-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.expression-row {
+    display: grid;
+
+    grid-template-columns: 23px minmax(0, 1fr) 25px;
+
+    align-items: center;
+    gap: 6px;
+
+    padding: 8px;
+
+    border: 1px solid #494949;
+    border-radius: 8px;
+
+    background: #303030;
+}
+
+.expression-number {
+    color: var(--orange);
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    text-align: center;
+}
+
+.graph-expression {
+    width: 100%;
+    min-width: 0;
+
+    padding: 9px 6px;
+
+    border: none;
+    border-bottom: 1px solid #555;
+    outline: none;
+
+    background: transparent;
+    color: #fff;
+
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+}
+
+.graph-expression:focus {
+    border-bottom-color: var(--orange);
+}
+
+.remove-expression {
+    width: 25px;
+    height: 28px;
+
+    border: none;
+    border-radius: 5px;
+
+    background: transparent;
+    color: #aaa;
+
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.remove-expression:hover {
+    background: #553333;
+    color: #ff7777;
+}
+
+.expression-hint {
+    margin-top: 25px;
+
+    color: #999;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.expression-hint strong {
+    color: #d5d5d5;
+}
+
+
+/* =========================================
+   16. GRAPH CANVAS
+========================================= */
+
+.graph-area {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.graph-canvas {
+    width: 100%;
+    height: 430px;
+    min-width: 0;
+
+    margin: 0;
+    border: none;
+    border-radius: 0;
+
+    background: #fff;
+}
+
+.graph-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 42px;
+    padding: 7px 12px;
+
+    background: #242424;
+    border-top: 1px solid #444;
+}
+
+#graphStatus {
+    color: #aaa;
+    font-size: 10px;
+}
+
+.graph-zoom-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.graph-zoom-controls button {
+    width: 31px;
+    height: 28px;
+
+    border: 1px solid #555;
+    border-radius: 5px;
+
+    background: #444;
+    color: white;
+
+    font-size: 19px;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   17. GRAPH KEYPAD
+========================================= */
+
+.graph-keyboard {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, .8fr)
+        minmax(0, 1.3fr)
+        minmax(0, .8fr);
+
+    gap: 10px;
+
+    margin-top: 12px;
+    padding: 12px;
+
+    border: 1px solid #454545;
+    border-radius: 12px;
+
+    background: #242424;
+}
+
+.graph-key-group {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 6px;
+}
+
+.graph-key-group button {
+    min-width: 0;
+    min-height: 36px;
+
+    border: 1px solid #555;
+    border-radius: 5px;
+
+    background: #414141;
+    color: #fff;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow: 0 2px 0 #171717;
+
+    transition: transform 80ms ease, background 80ms ease;
+}
+
+.graph-key-group button:hover {
+    background: #595959;
+}
+
+.graph-key-group button:active {
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+.graph-function-keys button {
+    color: #ffc47e;
+}
+
+#graphBackspace {
+    background: #684040;
+    color: white;
+}
+
+
+/* =========================================
+   18. GRAPH FOOTER
+========================================= */
+
+.graph-footer {
+    padding: 13px 4px 2px;
+
+    color: #888;
+
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+
+/* =========================================
+   19. TABLET
+========================================= */
+
+@media (max-width: 850px) {
+
+    .graph-workspace {
+        grid-template-columns: 235px minmax(0, 1fr);
+    }
+
+    .graph-keyboard {
+        grid-template-columns: 1fr 1.3fr;
+    }
+
+    .graph-function-keys {
+        grid-column: 1 / -1;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   20. MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 8px;
+    }
+
+    .calculator.graph-active {
+        padding: 9px;
+        max-height: calc(100dvh - 16px);
+    }
+
+    .graph-topbar {
+        align-items: flex-start;
+        padding: 10px;
+    }
+
+    .graph-brand {
+        font-size: 12px;
+    }
+
+    .graph-top-actions {
+        gap: 5px;
+    }
+
+    .graph-top-actions button {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .graph-workspace {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .expression-panel {
+        max-height: 190px;
+        overflow-y: auto;
+
+        border-right: none;
+        border-bottom: 1px solid #454545;
+    }
+
+    .expression-hint {
+        display: none;
+    }
+
+    .graph-canvas {
+        height: 380px;
+        min-height: 320px;
+    }
+
+    .graph-keyboard {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 9px;
+    }
+
+    .graph-key-group button {
+        min-height: 39px;
+        font-size: 13px;
+    }
+
+    .graph-function-keys {
+        grid-column: auto;
+    }
+
+}
+
+
+/* =========================================
+   21. VERY SMALL PHONES
+========================================= */
+
+@media (max-width: 370px) {
+
+    .graph-top-actions #resetGraph {
+        display: none;
+    }
+
+    .graph-keyboard {
+        gap: 6px;
+    }
+
+    .graph-key-group {
+        gap: 4px;
+    }
+
+    .graph-key-group button {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   22. LANDSCAPE CALCULATOR
+========================================= */
+
+@media (orientation: landscape) and (min-width: 700px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .calculator:not(.graph-active) {
+        width: min(100%, 1000px);
+
+        max-height: calc(100dvh - 24px);
+
+        display: grid;
+
+        grid-template-columns:
+            minmax(230px, .85fr)
+            minmax(0, 1.15fr);
+
+        grid-template-areas:
+            "header header"
+            "display scientific"
+            "display main"
+            "footer footer";
+
+        column-gap: 25px;
+        row-gap: 12px;
+
+        align-items: start;
+        padding: 22px;
+    }
+
+    .calculator:not(.graph-active) .topbar {
+        grid-area: header;
+        margin-bottom: 5px;
+    }
+
+    .calculator:not(.graph-active) .display {
+        grid-area: display;
+        min-height: 180px;
+        height: 100%;
+        margin: 0;
+    }
+
+    .calculator:not(.graph-active) .scientific-section {
+        grid-area: scientific;
+        margin-bottom: 0;
+    }
+
+    .calculator:not(.graph-active) .main-keypad {
+        grid-area: main;
+    }
+
+    .calculator:not(.graph-active) .footer {
+        grid-area: footer;
+        margin-top: 5px;
+    }
+
+    .calculator:not(.graph-active) .key {
+        height: clamp(38px, 7vh, 58px);
+    }
+
+    .calculator:not(.graph-active) .equals {
+        height: 45px;
+    }
+
+    .calculator.graph-active {
+        width: min(100%, 1250px);
+        display: block;
+    }
+
+}
+
+
+/* =========================================
+   23. SHORT LANDSCAPE SCREENS
+========================================= */
+
+@media (orientation: landscape) and (max-height: 500px) {
+
+    .calculator:not(.graph-active) {
+        padding: 12px;
+        column-gap: 15px;
+        row-gap: 7px;
+    }
+
+    .calculator:not(.graph-active) .topbar {
+        margin-bottom: 0;
+    }
+
+    .calculator:not(.graph-active) .display {
+        min-height: 130px;
+        padding: 12px;
+    }
+
+    .calculator:not(.graph-active) .key {
+        height: clamp(31px, 7vh, 42px);
+        font-size: 18px;
+    }
+
+    .calculator:not(.graph-active) .scientific {
+        font-size: 14px;
+    }
+
+    .calculator:not(.graph-active) .operator {
+        font-size: 22px;
+    }
+
+    .calculator:not(.graph-active) .equals {
+        height: 35px;
+    }
+
+    .graph-workspace {
+        min-height: 330px;
+    }
+
+    .graph-canvas {
+        height: 330px;
+    }
+
+}
+
+
+/* =========================================
+   24. SMALL PORTRAIT CALCULATOR
+========================================= */
+
+@media (orientation: portrait) and (max-width: 400px) {
+
+    .calculator {
+        padding: 13px;
+        border-radius: 21px;
+    }
+
+    .topbar {
+        margin-bottom: 14px;
+    }
+
+    .brand-name {
+        font-size: 19px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+
+    .mode-button,
+    .graph-button {
+        min-height: 39px;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .display {
+        min-height: 100px;
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+
+    .scientific-section {
+        margin-bottom: 14px;
+    }
+
+    .scientific-grid,
+    .keypad {
+        gap: 8px;
+    }
+
+    .key {
+        height: clamp(42px, 6.8vh, 55px);
+        font-size: 22px;
+    }
+
+    .scientific {
+        font-size: 15px;
+    }
+
+    .utility {
+        font-size: 16px;
+    }
+
+    .operator {
+        font-size: 25px;
+    }
+
+    .equals {
+        height: 46px;
+    }
+
+    .footer {
+        font-size: 7px;
+        margin-top: 13px;
+    }
+
+}
+
+
+/* =========================================
+   25. ACCESSIBILITY
+========================================= */
+
+.key:focus-visible,
+.mode-button:focus-visible,
+.graph-button:focus-visible,
+.graph-top-actions button:focus-visible,
+.graph-key-group button:focus-visible,
+.graph-zoom-controls button:focus-visible,
+.graph-expression:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .key,
+    .mode-button,
+    .graph-button {
+        transition: none;
+    }
+
+}

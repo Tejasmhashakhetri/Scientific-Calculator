@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#222222">
+
+    <title>JOVI | Scientific Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Mathematical calculation engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.8.1/math.min.js"></script>
+
+    <!-- Interactive graphing engine -->
+    <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <main class="calculator">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="brand">
+                <span class="brand-icon">∑</span>
+
+                <div class="brand-info">
+                    <span class="brand-name">JOVI</span>
+                    <span class="brand-subtitle">SCIENTIFIC CALCULATOR</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="angleMode" class="mode-button" type="button">DEG</button>
+                <button id="graphMode" class="graph-button" type="button">GRAPH</button>
+            </div>
+
+        </header>
+
+
+        <!-- CALCULATOR DISPLAY -->
+        <section class="display">
+
+            <div id="expression" class="expression">
+                Ready to calculate
+            </div>
+
+            <output id="result" class="result" aria-live="polite">
+                0
+            </output>
+
+        </section>
+
+
+        <!-- SCIENTIFIC FUNCTIONS -->
+        <section class="scientific-section">
+
+            <div class="section-label">SCIENTIFIC FUNCTIONS</div>
+
+            <div class="scientific-grid">
+
+                <button class="key scientific" data-value="sin(" type="button">sin</button>
+                <button class="key scientific" data-value="cos(" type="button">cos</button>
+                <button class="key scientific" data-value="tan(" type="button">tan</button>
+                <button class="key scientific" data-value="sqrt(" type="button">√</button>
+
+                <button class="key scientific" data-value="log(" type="button">log</button>
+                <button class="key scientific" data-value="ln(" type="button">ln</button>
+                <button class="key scientific" data-value="^2" type="button">x²</button>
+                <button class="key scientific" data-value="^" type="button">xʸ</button>
+
+                <button class="key scientific" data-value="pi" type="button">π</button>
+                <button class="key scientific" data-value="e" type="button">e</button>
+                <button class="key scientific" data-value="!" type="button">n!</button>
+                <button class="key scientific" data-value="%" type="button">%</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- STANDARD KEYPAD -->
+        <section class="main-keypad">
+
+            <div class="section-label">STANDARD OPERATIONS</div>
+
+            <div class="keypad">
+
+                <button class="key utility" data-action="clear" type="button">AC</button>
+                <button class="key utility" data-action="delete" type="button">DEL</button>
+                <button class="key utility" data-value="(" type="button">(</button>
+                <button class="key utility" data-value=")" type="button">)</button>
+
+                <button class="key number" data-value="7" type="button">7</button>
+                <button class="key number" data-value="8" type="button">8</button>
+                <button class="key number" data-value="9" type="button">9</button>
+                <button class="key operator" data-value="÷" type="button">÷</button>
+
+                <button class="key number" data-value="4" type="button">4</button>
+                <button class="key number" data-value="5" type="button">5</button>
+                <button class="key number" data-value="6" type="button">6</button>
+                <button class="key operator" data-value="×" type="button">×</button>
+
+                <button class="key number" data-value="1" type="button">1</button>
+                <button class="key number" data-value="2" type="button">2</button>
+                <button class="key number" data-value="3" type="button">3</button>
+                <button class="key operator" data-value="-" type="button">−</button>
+
+                <!-- CENTRED ZERO ROW -->
+                <button class="key utility" data-action="sign" type="button">±</button>
+                <button class="key number zero" data-value="0" type="button">0</button>
+                <button class="key number" data-value="." type="button">.</button>
+                <button class="key operator" data-value="+" type="button">+</button>
+
+                <button class="key equals" data-action="calculate" type="button">=</button>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             GRAPH MODE
+        ================================== -->
+
+        <section id="graphPanel" class="graph-panel" hidden>
+
+            <header class="graph-topbar">
+
+                <div class="graph-brand">
+                    <span class="brand-icon">∑</span>
+                    <strong>JOVI GRAPH</strong>
+                </div>
+
+                <div class="graph-top-actions">
+
+                    <button id="addExpression" type="button">
+                        + Expression
+                    </button>
+
+                    <button id="resetGraph" type="button">
+                        Reset view
+                    </button>
+
+                    <button id="closeGraph" type="button">
+                        ✕
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <div class="graph-workspace">
+
+                <!-- EXPRESSION PANEL -->
+                <aside class="expression-panel">
+
+                    <div class="expression-panel-heading">
+                        <span>EXPRESSIONS</span>
+                        <span id="expressionCount">1</span>
+                    </div>
+
+                    <div id="expressionList" class="expression-list">
+
+                        <div class="expression-row">
+
+                            <span class="expression-number">1</span>
+
+                            <input
+                                class="graph-expression"
+                                type="text"
+                                value="sin(x)"
+                                placeholder="Enter equation..."
+                                autocomplete="off"
+                                spellcheck="false"
+                                aria-label="Graph expression 1"
+                            >
+
+                            <button
+                                class="remove-expression"
+                                type="button"
+                                aria-label="Remove expression">
+                                ×
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="expression-hint">
+                        <strong>TRY THESE</strong>
+                        <p>sin(x)</p>
+                        <p>cos(x)</p>
+                        <p>x^2</p>
+                        <p>2*x + 3</p>
+                    </div>
+
+                </aside>
+
+
+                <!-- COORDINATE PLANE -->
+                <div class="graph-area">
+
+                    <div id="graphCanvas" class="graph-canvas"></div>
+
+                    <div class="graph-toolbar">
+
+                        <span id="graphStatus">
+                            Ready to graph
+                        </span>
+
+                        <div class="graph-zoom-controls">
+
+                            <button id="zoomIn" type="button" aria-label="Zoom in">+</button>
+
+                            <button id="zoomOut" type="button" aria-label="Zoom out">−</button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- GRAPH MATHEMATICAL KEYPAD -->
+            <div class="graph-keyboard">
+
+                <div class="graph-key-group">
+
+                    <button data-graph-key="x" type="button">x</button>
+                    <button data-graph-key="y" type="button">y</button>
+                    <button data-graph-key="^2" type="button">x²</button>
+                    <button data-graph-key="^" type="button">xʸ</button>
+
+                    <button data-graph-key="(" type="button">(</button>
+                    <button data-graph-key=")" type="button">)</button>
+                    <button data-graph-key="sqrt(" type="button">√</button>
+                    <button data-graph-key="pi" type="button">π</button>
+
+                </div>
+
+
+                <div class="graph-key-group numeric-graph-keys">
+
+                    <button data-graph-key="7" type="button">7</button>
+                    <button data-graph-key="8" type="button">8</button>
+                    <button data-graph-key="9" type="button">9</button>
+                    <button data-graph-key="/" type="button">÷</button>
+
+                    <button data-graph-key="4" type="button">4</button>
+                    <button data-graph-key="5" type="button">5</button>
+                    <button data-graph-key="6" type="button">6</button>
+                    <button data-graph-key="*" type="button">×</button>
+
+                    <button data-graph-key="1" type="button">1</button>
+                    <button data-graph-key="2" type="button">2</button>
+                    <button data-graph-key="3" type="button">3</button>
+                    <button data-graph-key="-" type="button">−</button>
+
+                    <button data-graph-key="0" type="button">0</button>
+                    <button data-graph-key="." type="button">.</button>
+                    <button data-graph-key="=" type="button">=</button>
+                    <button data-graph-key="+" type="button">+</button>
+
+                </div>
+
+
+                <div class="graph-key-group graph-function-keys">
+
+                    <button data-graph-key="sin(" type="button">sin</button>
+                    <button data-graph-key="cos(" type="button">cos</button>
+                    <button data-graph-key="tan(" type="button">tan</button>
+                    <button data-graph-key="log(" type="button">log</button>
+
+                    <button data-graph-key="ln(" type="button">ln</button>
+                    <button data-graph-key="abs(" type="button">|x|</button>
+                    <button data-graph-key="," type="button">,</button>
+                    <button id="graphBackspace" type="button">⌫</button>
+
+                </div>
+
+            </div>
+
+
+            <footer class="graph-footer">
+                JOVI GRAPHING ENGINE · INTERACTIVE MATHEMATICS
+            </footer>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <span>PRECISION MEETS SIMPLICITY</span>
+            <span>JOVI © 2026</span>
+        </footer>
+
+    </main>
+
+</body>
+</html>
